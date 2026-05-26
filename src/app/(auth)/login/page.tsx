@@ -9,7 +9,6 @@ import { motion } from 'framer-motion'
 
 export default function LoginPage() {
   const router = useRouter()
-  const supabase = createClient()
 
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -21,6 +20,7 @@ export default function LoginPage() {
     e.preventDefault()
     setLoading(true)
     setError('')
+    const supabase = createClient()
 
     const { data, error } = await supabase.auth.signInWithPassword({ email, password })
 

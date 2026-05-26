@@ -12,7 +12,6 @@ const STREAMS = ['Computer Science', 'Information Technology', 'Electronics', 'M
 
 export default function RegisterPage() {
   const router = useRouter()
-  const supabase = createClient()
 
   const [formData, setFormData] = useState({
     full_name: '',
@@ -52,6 +51,7 @@ export default function RegisterPage() {
     e.preventDefault()
     setLoading(true)
     setError('')
+    const supabase = createClient()
 
     const { data, error } = await supabase.auth.signUp({
       email: formData.email,
